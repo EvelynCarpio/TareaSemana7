@@ -1,0 +1,119 @@
+<div class="container">
+  <h3>Listado de Facturas</h3>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>N° Factura</th>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>RUC / CI</th>
+        <th class="text-end">Total</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (f of listaFacturas(); track f.id) {
+        <tr>
+          <td>{{ f.establecimiento }}-{{ f.punto_emision }}-{{ f.secuencial }}</td>
+          <td>{{ f.fecha_emision }}</td>
+          <td>{{ f.cliente_nombre }}</td>
+          <td>{{ f.cliente_identificacion }}</td>
+          <td class="text-end">${{ f.total }}</td>
+          <td class="text-center acciones">
+            <button type="button" class="btn-primary" (click)="verDetalle(f.id)">
+              Ver Detalle
+            </button>
+            <button type="button" class="btn-danger" (click)="generarReportePdf(f.id)">
+              Descargar PDF
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="text-center">No hay facturas registradas.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (facturaSeleccionada(); as fac) {
+    <div class="detalle-card">
+      <div class="detalle-header">
+        <div class="empresa-info">
+          <h4>{{ fac.empresa?.razon_social || 'EMPRESA S.A.' }}</h4>
+          <p><strong>RUC:</strong> {{ fac.empresa?.ruc }}</p>
+          <p><strong>Dirección:</strong> {{ fac.empresa?.direccion }}</p>
+          <p><strong>Tel:</strong> {{ fac.empresa?.telefono }} | {{ fac.empresa?.correo }}</p>
+        </div>
+
+        <div class="factura-box">
+          <span class="titulo-box">FACTURA</span>
+          <p class="num-box">N°: {{ fac.establecimiento }}-{{ fac.punto_emision }}-{{ fac.secuencial }}</p>
+          <p class="fecha-box">Fecha: {{ fac.fecha_emision }}</p>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="cliente-section">
+        <h5>DATOS DEL CLIENTE</h5>
+        <div class="cliente-grid">
+          <p><strong>Cliente:</strong> {{ fac.cliente?.nombres }}</p>
+          <p><strong>RUC / CI:</strong> {{ fac.cliente?.identificacion }}</p>
+          <p><strong>Dirección:</strong> {{ fac.cliente?.direccion }}</p>
+          <p><strong>Correo:</strong> {{ fac.cliente?.correo }}</p>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>CANT.</th>
+            <th>DESCRIPCIÓN</th>
+            <th class="text-end">P. UNIT.</th>
+            <th class="text-end">SUBTOTAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of fac.detalles; track $index) {
+            <tr>
+              <td>{{ item.cantidad }}</td>
+              <td>{{ item.descripcion || item.producto_nombre }}</td>
+              <td class="text-end">${{ item.precio_unitario }}</td>
+              <td class="text-end">${{ item.subtotal }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="resumen-footer">
+        <div class="pagos-box">
+          @if (fac.pagos?.length > 0) {
+            <h5>FORMA DE PAGO:</h5>
+            <ul>
+              @for (p of fac.pagos; track $index) {
+                <li>{{ p.forma_pago }}: ${{ p.valor }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="totales-box">
+          <div class="fila-total">
+            <span>Subtotal:</span>
+            <span>${{ fac.subtotal }}</span>
+          </div>
+          <div class="fila-total">
+            <span>IVA (15%):</span>
+            <span>${{ fac.iva }}</span>
+          </div>
+          <div class="fila-total total-final">
+            <span>TOTAL:</span>
+            <span>${{ fac.total }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

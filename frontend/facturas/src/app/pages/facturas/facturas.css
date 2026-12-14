@@ -1,0 +1,205 @@
+.container {
+  max-width: 950px;
+  margin: 40px auto;
+  padding: 25px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h3 {
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  font-size: 22px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.table thead {
+  background-color: #2980b9;
+  color: #ffffff;
+}
+
+.table th,
+.table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+.text-end {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-primary {
+  background-color: #2980b9;
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #1f6391;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+/* Vista previa completa debajo de la tabla */
+.detalle-card {
+  margin-top: 35px;
+  padding: 25px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.detalle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.empresa-info h4 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  color: #212529;
+}
+
+.empresa-info p {
+  margin: 3px 0;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.factura-box {
+  border: 1.5px solid #2980b9;
+  background-color: #f0f8ff;
+  border-radius: 8px;
+  padding: 12px 24px;
+  text-align: center;
+  min-width: 220px;
+}
+
+.titulo-box {
+  display: block;
+  color: #2980b9;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.num-box {
+  margin: 4px 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: #212529;
+}
+
+.fecha-box {
+  margin: 2px 0 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.divider {
+  border: none;
+  border-top: 1.5px solid #2980b9;
+  margin: 18px 0;
+}
+
+.cliente-section h5,
+.pagos-box h5 {
+  color: #2980b9;
+  margin: 0 0 10px 0;
+  font-size: 14px;
+}
+
+.cliente-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 18px;
+}
+
+.cliente-grid p {
+  margin: 2px 0;
+  font-size: 13.5px;
+  color: #212529;
+}
+
+.resumen-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #cbd5e1;
+}
+
+.pagos-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #212529;
+}
+
+.totales-box {
+  min-width: 230px;
+}
+
+.fila-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+  font-size: 14px;
+  color: #212529;
+}
+
+.total-final {
+  background-color: #f0f8ff;
+  color: #2980b9;
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 4px;
+  border-radius: 4px;
+}
